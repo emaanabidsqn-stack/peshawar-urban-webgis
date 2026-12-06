@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "Study_Area_Peshawar",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Greater Urban Peshawar Study Area", "district": "Peshawar", "province": "Khyber Pakhtunkhwa", "country": "Pakistan", "crs_metric": "EPSG:32642", "boundary_source": "geoBoundaries PAK ADM2 (Peshawar District) intersected with Greater Urban Peshawar Extent (71.40E-71.66E, 33.93N-34.07N)", "area_sq_km": 372.81, "perimeter_km": 78.9, "centroid_lon": 71.53014, "centroid_lat": 33.99998 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 71.409859530592939, 34.066826375237099 ], [ 71.411501534647343, 34.07 ], [ 71.66, 34.07 ], [ 71.66, 33.93 ], [ 71.4, 33.93 ], [ 71.4, 34.06591886449371 ], [ 71.409859530592939, 34.066826375237099 ] ] ] } }
+]
+}

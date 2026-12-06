@@ -1,0 +1,45 @@
+{
+  "total_road_km": 738.9,
+  "road_segments": 1894,
+  "markets_commercial_count": 212,
+  "public_facilities_count": 183,
+  "high_threshold": 62.7,
+  "moderate_threshold": 38.0,
+  "candidate_sites_count": 18,
+  "class_breakdown": [
+    {
+      "Suitability_Class": "High",
+      "Grid_Cells": 529,
+      "Area_sq_km": 84.64,
+      "Area_Percent": 22.7,
+      "Mean_Opportunity_Score": 79.5,
+      "Mean_Road_Dist_m": 116.2,
+      "Mean_Market_Dist_m": 607.9
+    },
+    {
+      "Suitability_Class": "Moderate",
+      "Grid_Cells": 643,
+      "Area_sq_km": 101.65,
+      "Area_Percent": 27.3,
+      "Mean_Opportunity_Score": 48.8,
+      "Mean_Road_Dist_m": 207.0,
+      "Mean_Market_Dist_m": 2019.0
+    },
+    {
+      "Suitability_Class": "Low",
+      "Grid_Cells": 1230,
+      "Area_sq_km": 186.3,
+      "Area_Percent": 50.0,
+      "Mean_Opportunity_Score": 20.2,
+      "Mean_Road_Dist_m": 725.7,
+      "Mean_Market_Dist_m": 3586.8
+    }
+  ],
+  "weights": {
+    "road_accessibility": 0.35,
+    "market_proximity": 0.3,
+    "public_facilities": 0.2,
+    "builtup_density": 0.15
+  },
+  "disclaimer": "All proposed opportunity locations represent spatial suitability model outputs based on OSM accessibility and built-up proxies, NOT actual surveyed street vendors."
+}

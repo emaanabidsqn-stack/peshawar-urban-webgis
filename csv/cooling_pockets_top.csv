@@ -1,0 +1,16 @@
+cluster_id,area_ha,mean_lst_c,min_lst_c,mean_ndvi,mean_ndbi,rank,locality,lon,lat,delta_vs_mean_c,zone_type,label
+15,195.75,40.22,36.78,0.466,-0.15,1,Regi Model Town / Nasir Bagh,71.41236,34.06429,-6.12,Cooling Pocket,Cooling Pocket #1 — Regi Model Town / Nasir Bagh
+1,1118.52,41.01,35.67,0.437,-0.137,2,Peshawar Motorway / Northern Bypass,71.64814,34.05523,-5.33,Cooling Pocket,Cooling Pocket #2 — Peshawar Motorway / Northern Bypass
+70,301.77,41.19,36.19,0.455,-0.141,3,Charsadda Road,71.56493,34.03968,-5.15,Cooling Pocket,Cooling Pocket #3 — Charsadda Road
+282,5.4,41.24,39.29,0.376,-0.157,4,Ring Road South / Kohat Road,71.5382,33.96066,-5.1,Cooling Pocket,Cooling Pocket #4 — Ring Road South / Kohat Road
+147,116.01,41.46,36.53,0.459,-0.148,5,Regi Model Town / Nasir Bagh,71.46243,34.02499,-4.88,Cooling Pocket,Cooling Pocket #5 — Regi Model Town / Nasir Bagh
+3,718.11,41.54,36.0,0.423,-0.134,6,Warsak Road,71.52377,34.05488,-4.8,Cooling Pocket,Cooling Pocket #6 — Warsak Road
+10,401.04,41.58,36.07,0.431,-0.137,7,Warsak Road,71.4988,34.05701,-4.76,Cooling Pocket,Cooling Pocket #7 — Warsak Road
+242,297.72,41.59,37.82,0.453,-0.143,8,GT Road East / Chamkani,71.64654,33.96189,-4.75,Cooling Pocket,Cooling Pocket #8 — GT Road East / Chamkani
+307,24.21,41.59,38.76,0.545,-0.185,9,Badaber / Kohat Corridor,71.58845,33.94174,-4.75,Cooling Pocket,Cooling Pocket #9 — Badaber / Kohat Corridor
+248,65.97,41.63,38.85,0.486,-0.185,10,GT Road East / Chamkani,71.64035,33.97163,-4.71,Cooling Pocket,Cooling Pocket #10 — GT Road East / Chamkani
+113,23.58,41.66,39.16,0.436,-0.144,11,Peshawar Motorway / Northern Bypass,71.61777,34.03491,-4.68,Cooling Pocket,Cooling Pocket #11 — Peshawar Motorway / Northern Bypass
+233,235.71,41.66,37.42,0.471,-0.163,12,GT Road East / Chamkani,71.62153,33.98273,-4.68,Cooling Pocket,Cooling Pocket #12 — GT Road East / Chamkani
+274,17.55,41.72,38.58,0.505,-0.175,13,Gulbahar,71.59702,33.96186,-4.62,Cooling Pocket,Cooling Pocket #13 — Gulbahar
+186,270.0,41.77,37.83,0.441,-0.138,14,GT Road East / Chamkani,71.6567,34.00146,-4.57,Cooling Pocket,Cooling Pocket #14 — GT Road East / Chamkani
+139,7.2,41.77,39.55,0.375,-0.105,15,Peshawar Motorway / Northern Bypass,71.62302,34.03141,-4.57,Cooling Pocket,Cooling Pocket #15 — Peshawar Motorway / Northern Bypass

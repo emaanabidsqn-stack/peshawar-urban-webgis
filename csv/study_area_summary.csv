@@ -1,0 +1,2 @@
+Study_Area,Area_sq_km,Perimeter_km,Centroid_Lat,Centroid_Lon,Min_Elevation_m,Max_Elevation_m,Mean_Elevation_m,OSM_Road_Segments,Total_Major_Road_Length_km,Waterway_Length_km,Key_Landmarks_Mapped,Geographic_CRS,Projected_CRS
+"Greater Urban Peshawar, Khyber Pakhtunkhwa, Pakistan",372.81,78.9,33.99998,71.53014,295.7,768.9,360.7,1894,738.89,223.77,12,EPSG:4326 (WGS 84),EPSG:32642 (WGS 84 / UTM Zone 42N)

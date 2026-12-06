@@ -1,0 +1,16 @@
+site_id,name,builtup_300m_pct,nearest_road_m,road_len_300m_km,mean_lst_300m_c,mean_ndvi_300m,delta_ndbi_2016_2025,vulnerability_score,exposure_class
+PES-H06,Bala Hissar Fort,94.3,46.6,3.16,46.59,0.218,0.006,73.0,High
+PES-H09,All Saints' Church,93.9,74.7,1.74,47.26,0.129,0.02,72.5,High
+PES-H13,Kabuli Gate Historic Marker,98.1,47.0,1.22,47.11,0.14,0.017,72.2,High
+PES-H01,Sethi House Complex,85.4,31.3,1.48,47.3,0.108,0.021,71.9,High
+PES-H02,Qissa Khwani Bazaar Arcade,86.7,42.5,1.27,47.11,0.113,0.023,70.5,High
+PES-H12,Kotla Mohsin Khan Gateway,97.4,36.0,0.61,48.13,0.196,0.012,69.9,Moderate
+PES-H03,Ghanta Ghar (Cunningham Clock Tower),78.1,66.1,1.83,47.32,0.111,0.023,69.5,Moderate
+PES-H07,Mahabat Khan Mosque,73.7,56.2,1.96,47.42,0.127,0.023,68.8,Moderate
+PES-H10,Dilip Kumar Ancestral House,74.0,60.1,1.83,47.34,0.121,0.024,68.3,Moderate
+PES-H14,St. John's Cathedral,89.2,26.7,2.32,46.04,0.301,0.013,67.2,Moderate
+PES-H11,Raj Kapoor Haveli,76.8,92.3,1.67,47.25,0.11,0.023,67.2,Moderate
+PES-H04,Peshawar Museum (Victoria Hall),85.9,53.5,1.95,47.16,0.261,0.016,67.1,Moderate
+PES-H08,Chowk Yadgar Historic Square,74.3,88.8,1.74,47.44,0.132,0.024,66.6,Moderate
+PES-H05,Gor Khatri Archaeological Complex,95.5,183.7,0.68,47.19,0.114,0.014,64.9,Low
+PES-H15,Islamia College University Main Hall,72.9,146.3,1.01,46.67,0.326,0.016,52.6,Low

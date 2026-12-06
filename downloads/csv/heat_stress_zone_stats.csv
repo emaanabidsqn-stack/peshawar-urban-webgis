@@ -1,0 +1,6 @@
+Thermal_Class,Area_sq_km,Area_Percent,Mean_LST_C,Mean_NDVI,Mean_NDBI
+Cooling Pocket (<= Mean - 1 SD),59.29,15.92,41.66,0.441,-0.138
+Moderately Cool,67.82,18.22,44.38,0.327,-0.06
+Urban Baseline,107.61,28.9,46.38,0.254,-0.013
+Elevated Heat,87.85,23.59,48.27,0.223,0.007
+Heat Hotspot (>= Mean + 1 SD),49.76,13.36,51.11,0.207,0.009

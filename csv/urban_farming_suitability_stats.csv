@@ -1,0 +1,5 @@
+Suitability_Class,Area_sq_km,Area_Percent,Mean_Slope_Deg,Mean_NDVI,Mean_Water_Dist_m
+High Suitability,156.38,42.0,1.18,0.356,568.0
+Moderate Suitability,48.53,13.0,2.03,0.281,796.0
+Low Suitability,1.27,0.3,7.52,0.235,1079.0
+Built-up / Constrained,166.15,44.6,2.57,0.216,673.0

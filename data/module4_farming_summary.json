@@ -1,0 +1,86 @@
+{
+  "lulc_source": "ESA WorldCover 2021 (10m resampled to 30m)",
+  "dem_source": "Copernicus DEM GLO-30 (30m)",
+  "mean_slope_deg": 1.93,
+  "pct_flat_terrain_lt5deg": 96.5,
+  "candidate_pockets_count": 15,
+  "suitability_breakdown": [
+    {
+      "Suitability_Class": "High Suitability",
+      "Area_sq_km": 156.38,
+      "Area_Percent": 42.0,
+      "Mean_Slope_Deg": 1.18,
+      "Mean_NDVI": 0.356,
+      "Mean_Water_Dist_m": 568.0
+    },
+    {
+      "Suitability_Class": "Moderate Suitability",
+      "Area_sq_km": 48.53,
+      "Area_Percent": 13.0,
+      "Mean_Slope_Deg": 2.03,
+      "Mean_NDVI": 0.281,
+      "Mean_Water_Dist_m": 796.0
+    },
+    {
+      "Suitability_Class": "Low Suitability",
+      "Area_sq_km": 1.27,
+      "Area_Percent": 0.3,
+      "Mean_Slope_Deg": 7.52,
+      "Mean_NDVI": 0.235,
+      "Mean_Water_Dist_m": 1079.0
+    },
+    {
+      "Suitability_Class": "Built-up / Constrained",
+      "Area_sq_km": 166.15,
+      "Area_Percent": 44.6,
+      "Mean_Slope_Deg": 2.57,
+      "Mean_NDVI": 0.216,
+      "Mean_Water_Dist_m": 673.0
+    }
+  ],
+  "lulc_breakdown": [
+    {
+      "LULC_Class": "Tree Cover",
+      "Area_sq_km": 25.42,
+      "Percent": 6.8
+    },
+    {
+      "LULC_Class": "Shrubland",
+      "Area_sq_km": 23.94,
+      "Percent": 6.4
+    },
+    {
+      "LULC_Class": "Grassland",
+      "Area_sq_km": 2.8,
+      "Percent": 0.8
+    },
+    {
+      "LULC_Class": "Cropland",
+      "Area_sq_km": 126.7,
+      "Percent": 34.0
+    },
+    {
+      "LULC_Class": "Built-up",
+      "Area_sq_km": 161.95,
+      "Percent": 43.5
+    },
+    {
+      "LULC_Class": "Bare / Sparse",
+      "Area_sq_km": 31.34,
+      "Percent": 8.4
+    },
+    {
+      "LULC_Class": "Permanent Water",
+      "Area_sq_km": 0.18,
+      "Percent": 0.0
+    }
+  ],
+  "weights": {
+    "lulc": 0.3,
+    "slope": 0.25,
+    "water_access": 0.2,
+    "ndvi_vitality": 0.15,
+    "road_access": 0.1
+  },
+  "disclaimer": "Suitability zones represent biophysical and spatial potential only; legal land availability, tenure, and soil productivity require field verification."
+}

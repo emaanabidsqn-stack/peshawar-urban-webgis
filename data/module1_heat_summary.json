@@ -1,0 +1,127 @@
+{
+  "scene_id": "LC08_L2SP_151036_20250618_02_T1",
+  "acquisition_date": "2025-06-18",
+  "sensor": "USGS Landsat 8 Collection 2 Level-2 (30m)",
+  "mean_lst_c": 46.34,
+  "std_lst_c": 3.02,
+  "min_lst_c": 35.67,
+  "max_lst_c": 61.11,
+  "hotspot_threshold_c": 49.36,
+  "cooling_threshold_c": 43.33,
+  "hotspot_area_km2": 49.76,
+  "hotspot_area_pct": 13.4,
+  "cooling_area_km2": 59.18,
+  "cooling_area_pct": 15.9,
+  "mean_ndvi": 0.284,
+  "mean_ndbi": -0.034,
+  "pearson_r_ndvi_lst": -0.646,
+  "pearson_r_ndbi_lst": 0.632,
+  "slope_lst_per_ndvi": -16.5,
+  "hotspot_markers_count": 15,
+  "cooling_markers_count": 15,
+  "zone_breakdown": [
+    {
+      "Thermal_Class": "Cooling Pocket (<= Mean - 1 SD)",
+      "Area_sq_km": 59.29,
+      "Area_Percent": 15.92,
+      "Mean_LST_C": 41.66,
+      "Mean_NDVI": 0.441,
+      "Mean_NDBI": -0.138
+    },
+    {
+      "Thermal_Class": "Moderately Cool",
+      "Area_sq_km": 67.82,
+      "Area_Percent": 18.22,
+      "Mean_LST_C": 44.38,
+      "Mean_NDVI": 0.327,
+      "Mean_NDBI": -0.06
+    },
+    {
+      "Thermal_Class": "Urban Baseline",
+      "Area_sq_km": 107.61,
+      "Area_Percent": 28.9,
+      "Mean_LST_C": 46.38,
+      "Mean_NDVI": 0.254,
+      "Mean_NDBI": -0.013
+    },
+    {
+      "Thermal_Class": "Elevated Heat",
+      "Area_sq_km": 87.85,
+      "Area_Percent": 23.59,
+      "Mean_LST_C": 48.27,
+      "Mean_NDVI": 0.223,
+      "Mean_NDBI": 0.007
+    },
+    {
+      "Thermal_Class": "Heat Hotspot (>= Mean + 1 SD)",
+      "Area_sq_km": 49.76,
+      "Area_Percent": 13.36,
+      "Mean_LST_C": 51.11,
+      "Mean_NDVI": 0.207,
+      "Mean_NDBI": 0.009
+    }
+  ],
+  "ndvi_lst_profile": [
+    {
+      "NDVI_Bin_Mid": 0.075,
+      "Mean_LST_C": 47.51,
+      "Mean_NDBI": 0.077,
+      "Pixel_Count": 3542
+    },
+    {
+      "NDVI_Bin_Mid": 0.125,
+      "Mean_LST_C": 48.23,
+      "Mean_NDBI": 0.052,
+      "Pixel_Count": 41785
+    },
+    {
+      "NDVI_Bin_Mid": 0.175,
+      "Mean_LST_C": 48.28,
+      "Mean_NDBI": 0.026,
+      "Pixel_Count": 69572
+    },
+    {
+      "NDVI_Bin_Mid": 0.225,
+      "Mean_LST_C": 47.61,
+      "Mean_NDBI": 0.004,
+      "Pixel_Count": 75152
+    },
+    {
+      "NDVI_Bin_Mid": 0.275,
+      "Mean_LST_C": 46.76,
+      "Mean_NDBI": -0.022,
+      "Pixel_Count": 63696
+    },
+    {
+      "NDVI_Bin_Mid": 0.325,
+      "Mean_LST_C": 45.8,
+      "Mean_NDBI": -0.051,
+      "Pixel_Count": 50060
+    },
+    {
+      "NDVI_Bin_Mid": 0.375,
+      "Mean_LST_C": 44.75,
+      "Mean_NDBI": -0.083,
+      "Pixel_Count": 37281
+    },
+    {
+      "NDVI_Bin_Mid": 0.425,
+      "Mean_LST_C": 43.85,
+      "Mean_NDBI": -0.117,
+      "Pixel_Count": 28149
+    },
+    {
+      "NDVI_Bin_Mid": 0.475,
+      "Mean_LST_C": 43.02,
+      "Mean_NDBI": -0.152,
+      "Pixel_Count": 20027
+    },
+    {
+      "NDVI_Bin_Mid": 0.525,
+      "Mean_LST_C": 42.16,
+      "Mean_NDBI": -0.188,
+      "Pixel_Count": 13409
+    }
+  ],
+  "scientific_note": "Satellite-derived Land Surface Temperature (LST) measures skin radiometric temperature at Landsat overpass (~10:47 AM local time) and is NOT identical to 2m sheltered air temperature."
+}
