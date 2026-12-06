@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peshawar Urban Climate Resilience &amp; Spatial Opportunity WebGIS | PMAS-AAUR</title>
+
+  <!-- Typography: Editorial Serif + Clean UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Custom Earthy Sage + Charcoal + Warm Ivory Theme -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/arid_logo.png" alt="PMAS-Arid Agriculture University Rawalpindi Logo" class="sidebar-logo" />
+        <div class="brand-text">
+          <h1>Peshawar Urban WebGIS</h1>
+          <p>PMAS-AAUR • RSG-505</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+        <div class="nav-group-label">Platform Overview</div>
+        <button class="nav-btn active" data-tab="tab-overview">
+          <span class="nav-icon">◈</span> Overview
+        </button>
+        <button class="nav-btn" data-tab="tab-study-area">
+          <span class="nav-icon">◎</span> Study Area
+        </button>
+
+        <div class="nav-group-label">Spatial Analysis Modules</div>
+        <button class="nav-btn" data-tab="tab-heat">
+          <span class="nav-icon">☀</span> Heat Stress &amp; Cooling
+          <span class="nav-badge">M01</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-vendor">
+          <span class="nav-icon">⚑</span> Street Vendor Opportunity
+          <span class="nav-badge">M02</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-heritage">
+          <span class="nav-icon">▲</span> Heritage Damage Risk
+          <span class="nav-badge">M03</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-farming">
+          <span class="nav-icon">✿</span> Urban Farming Suitability
+          <span class="nav-badge">M04</span>
+        </button>
+
+        <div class="nav-group-label">Research &amp; Deliverables</div>
+        <button class="nav-btn" data-tab="tab-methodology">
+          <span class="nav-icon">⊞</span> Data &amp; Methodology
+        </button>
+        <button class="nav-btn" data-tab="tab-findings">
+          <span class="nav-icon">▤</span> Research Findings
+        </button>
+        <button class="nav-btn" data-tab="tab-team">
+          <span class="nav-icon">◉</span> Team &amp; Work Distribution
+        </button>
+        <button class="nav-btn" data-tab="tab-downloads">
+          <span class="nav-icon">⬇</span> Download Center
+        </button>
+      </nav>
+
+      <div class="sidebar-meta">
+        <strong>PMAS-Arid Agriculture University</strong>
+        Dept. of Geo-Informatics &amp; Remote Sensing<br />
+        BS 5th Semester • Study Area: Peshawar, KP
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-workspace">
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <img src="assets/arid_logo.png" alt="ARID University Logo" class="topbar-logo-sm" />
+          <div class="topbar-title-block">
+            <h2 id="topbarTitle">Overview — Integrated Urban Intelligence System</h2>
+            <p id="topbarSubtitle">Greater Urban Peshawar, Khyber Pakhtunkhwa, Pakistan • EPSG:4326 / UTM Zone 42N</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <input type="text" id="globalSearchInput" placeholder="Search Peshawar sites, hotspots, zones..." autocomplete="off" />
+            <button class="search-btn" id="globalSearchBtn" title="Search location">⌕</button>
+            <div class="search-results" id="globalSearchResults"></div>
+          </div>
+          <div class="pill-status" title="Live OpenStreetMap tiles require internet; satellite layers reflect verified acquisition dates">
+            <span class="pill-dot"></span> Live OSM + Landsat 8
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN TAB CONTENT BODY -->
+      <main class="content-body">
+
+        <!-- ================================================================
+             TAB 1: OVERVIEW
+             ================================================================ -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="hero-card">
+            <div>
+              <h1>Urban Climate Resilience and Spatial Opportunity Intelligence System</h1>
+              <p class="hero-sub">
+                An Integrated WebGIS Approach for Sustainable Urban Planning in <strong>Peshawar, Khyber Pakhtunkhwa, Pakistan</strong>.
+                Combines real USGS Landsat 8 Collection 2 Level-2 thermal/spectral imagery (June 2025 &amp; June 2016),
+                Copernicus 30m DEM, ESA WorldCover 2021, and live OpenStreetMap spatial layers into four coded GIS analytical modules.
+              </p>
+              <div class="hero-tags">
+                <span class="hero-tag">Study Area: 372.81 km²</span>
+                <span class="hero-tag">Landsat 8 C2 L2 (2025-06-18)</span>
+                <span class="hero-tag">Copernicus DEM 30m</span>
+                <span class="hero-tag">ESA WorldCover 2021</span>
+                <span class="hero-tag">OpenStreetMap Live Tiles</span>
+              </div>
+            </div>
+            <div class="hero-crest">
+              <img src="assets/arid_logo.png" alt="PMAS-AAUR Official Crest" />
+              <span>PMAS-AAUR<br />Geo-Informatics</span>
+            </div>
+          </div>
+
+          <!-- Dynamic KPI Strip (Populated from Python JSON outputs) -->
+          <div class="kpi-grid">
+            <div class="kpi-card accent-terracotta">
+              <div class="kpi-label">Mean Surface Temp (LST)</div>
+              <div class="kpi-value" id="kpiMeanLst">46.3°C</div>
+              <div class="kpi-note" id="kpiHotspotNote">Hotspots ≥ 49.4°C • r(NDVI,LST) = −0.65</div>
+            </div>
+            <div class="kpi-card accent-ochre">
+              <div class="kpi-label">High Vending Potential</div>
+              <div class="kpi-value" id="kpiVendorArea">84.6 km²</div>
+              <div class="kpi-note" id="kpiVendorNote">738.9 km OSM roads • 18 candidate zones</div>
+            </div>
+            <div class="kpi-card accent-charcoal">
+              <div class="kpi-label">Heritage Sites Monitored</div>
+              <div class="kpi-value" id="kpiHeritageCount">15 Sites</div>
+              <div class="kpi-note" id="kpiHeritageNote">5 High • 8 Moderate • 2 Low spatial exposure</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">High Farming Suitability</div>
+              <div class="kpi-value" id="kpiFarmingArea">156.4 km²</div>
+              <div class="kpi-note" id="kpiFarmingNote">Biophysical 30m MCDA • 15 priority pockets</div>
+            </div>
+          </div>
+
+          <!-- 4 Quick-Jump Module Cards -->
+          <div class="module-nav-grid">
+            <div class="module-card" data-jump="tab-heat">
+              <div>
+                <span class="mod-num">Module 01 • Emaan Abid</span>
+                <h3>Heat Stress &amp; Cooling Pockets</h3>
+                <p>Landsat 8 LST, NDVI, and NDBI thermal analysis identifying extreme surface heat hotspots and vegetated cooling corridors.</p>
+              </div>
+              <div class="mod-foot"><span>Explore Thermal Map</span><span>→</span></div>
+            </div>
+            <div class="module-card" data-jump="tab-vendor">
+              <div>
+                <span class="mod-num">Module 02 • Aqsa Farooq</span>
+                <h3>Street Vendor Opportunities</h3>
+                <p>OSM road hierarchy, market proximity, transit hubs, and built-up accessibility modeling for potential vending zones.</p>
+              </div>
+              <div class="mod-foot"><span>Explore Opportunity Map</span><span>→</span></div>
+            </div>
+            <div class="module-card" data-jump="tab-heritage">
+              <div>
+                <span class="mod-num">Module 03 • Umm-e-Amara</span>
+                <h3>Heritage Damage Risk Monitor</h3>
+                <p>100m–500m multi-ring UTM buffers, built-up encroachment, road proximity, thermal exposure, and 2016–2025 change analysis.</p>
+              </div>
+              <div class="mod-foot"><span>Explore Heritage Monitor</span><span>→</span></div>
+            </div>
+            <div class="module-card" data-jump="tab-farming">
+              <div>
+                <span class="mod-num">Module 04 • Iqra Sajid</span>
+                <h3>Urban Farming Suitability</h3>
+                <p>30m MCDA integrating ESA WorldCover LULC, Copernicus DEM slope, waterway proximity, NDVI, and road access.</p>
+              </div>
+              <div class="mod-foot"><span>Explore Farming Map</span><span>→</span></div>
+            </div>
+          </div>
+
+          <!-- Main Integrated Interactive Map -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Main Integrated Multi-Module Interactive WebGIS Map</h3>
+                <div class="card-sub">Switch basemaps (OpenStreetMap, Esri Satellite, CartoDB Light/Dark) and toggle Python-generated GeoJSON &amp; Landsat layers across all four modules.</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('overview')">Reset Extent</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-overview', 'overview')">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="map-wrapper" id="wrap-overview">
+              <div class="map-toolbar">
+                <div class="map-toolbar-group">
+                  <strong>Raster Overlay Opacity:</strong>
+                  <input type="range" min="0.15" max="0.95" step="0.05" value="0.65" class="opacity-slider" oninput="setOverlayOpacity('overview', this.value)" />
+                </div>
+                <div class="map-toolbar-group" style="color:var(--text-muted);">
+                  Live basemaps require internet • Satellite layers reflect actual acquisition dates (Landsat: 2025-06-18; WorldCover: 2021)
+                </div>
+              </div>
+              <div id="map-overview" class="leaflet-map-box tall"></div>
+              <div class="coord-bar">
+                <span id="coord-overview">Cursor: 34.0000°N, 71.5300°E | CRS: EPSG:4326 (WGS 84)</span>
+                <span>Metric Analysis CRS: EPSG:32642 (UTM Zone 42N) • Click any marker or zone for attributes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Objectives & Cross-Module Summary -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Project Introduction &amp; Research Objectives</h3></div>
+              <p style="font-size:0.84rem; margin-bottom:10px;">
+                Peshawar — the provincial capital of Khyber Pakhtunkhwa — faces rapid peri-urban expansion, intensifying summer thermal extremes,
+                informal commercial corridor pressure, heritage encroachment within the Historic Walled City, and loss of fertile peri-urban farmland.
+                This 5th-semester WebGIS platform integrates open satellite remote sensing and vector GIS datasets into a single browser-accessible decision-support tool.
+              </p>
+              <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted);">
+                <li>Map 30m Land Surface Temperature (LST), NDVI, and NDBI to isolate urban heat hotspots and vegetated cooling pockets.</li>
+                <li>Model road, market, and transit accessibility to highlight potential street vending opportunity corridors.</li>
+                <li>Evaluate multi-ring urban, thermal, and road exposure around 15 documented Peshawar heritage monuments.</li>
+                <li>Run 30m multi-criteria land suitability analysis to locate biophysically suitable urban &amp; peri-urban farming pockets.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Integrated Spatial Overview Chart</h3></div>
+              <div class="chart-container">
+                <canvas id="chartOverviewMix"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: STUDY AREA
+             ================================================================ -->
+        <section class="tab-panel" id="tab-study-area">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Study Area: Greater Urban Peshawar, Khyber Pakhtunkhwa, Pakistan</h3>
+                <div class="card-sub">Consistent 372.81 km² analytical boundary used across all four WebGIS modules (EPSG:4326 &amp; EPSG:32642).</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('study')">Reset Extent</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-study', 'study')">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="grid-map-side">
+              <div class="map-wrapper" id="wrap-study">
+                <div id="map-study" class="leaflet-map-box"></div>
+                <div class="coord-bar">
+                  <span id="coord-study">Cursor: 34.0000°N, 71.5300°E</span>
+                  <span>Layers: Study Boundary • OSM Roads • Waterways • Key Landmarks</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="notice-box">
+                  <strong>Boundary Definition:</strong> Derived by intersecting the official geoBoundaries ADM2 Peshawar District administrative polygon with the Greater Urban Peshawar analytical extent (71.40°E–71.66°E, 33.93°N–34.07°N), capturing the Walled City, Saddar Cantonment, University Town, Hayatabad, Karkhano, Warsak Road, Ring Road, GT Road, and Kohat Road corridors.
+                </div>
+                <table class="styled-table">
+                  <thead><tr><th>Parameter</th><th>Verified Value</th></tr></thead>
+                  <tbody>
+                    <tr><td>Location</td><td>Peshawar, Khyber Pakhtunkhwa, Pakistan</td></tr>
+                    <tr><td>Total Area</td><td><strong>372.81 km²</strong> (Perimeter: 78.90 km)</td></tr>
+                    <tr><td>Centroid</td><td>34.0000°N, 71.5301°E</td></tr>
+                    <tr><td>Elevation Range</td><td>295.6 m – 769.6 m (Copernicus DEM 30m)</td></tr>
+                    <tr><td>WebGIS CRS</td><td>EPSG:4326 (WGS 84 Geographic)</td></tr>
+                    <tr><td>Metric Analysis CRS</td><td>EPSG:32642 (WGS 84 / UTM Zone 42N)</td></tr>
+                    <tr><td>OSM Major Roads</td><td>1,899 segments (738.89 km)</td></tr>
+                    <tr><td>OSM Waterways</td><td>113 channels (223.77 km)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Coded Study Area Location Map (Pakistan → KP → Greater Urban Peshawar)</h3>
+                <div class="card-sub">Generated programmatically via <code>01_study_area_map.py</code> using geoBoundaries ADM0/ADM1/ADM2, Copernicus DEM 30m, and OpenStreetMap vectors. Click image to zoom.</div>
+              </div>
+              <a class="btn btn-outline" href="data/Study_Area_Peshawar.geojson" download>⬇ Download Boundary GeoJSON</a>
+            </div>
+            <div style="text-align:center;">
+              <img src="assets/maps/Study_Area_Map.png" alt="Study Area Location Map of Peshawar"
+                   style="max-width:100%; max-height:520px; border-radius:8px; border:1px solid var(--border-soft); cursor:zoom-in;"
+                   onclick="openLightbox(this.src, 'Study Area Location Map — Peshawar within Pakistan and Khyber Pakhtunkhwa (01_study_area_map.py)')" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: MODULE 01 — HEAT STRESS & COOLING POCKETS
+             ================================================================ -->
+        <section class="tab-panel" id="tab-heat">
+          <div class="notice-box warn">
+            <strong>Scientific Clarification (LST vs. Air Temperature):</strong> Satellite-derived Land Surface Temperature (LST) from Landsat 8 Band 10 (ST_B10, acquired <strong>2025-06-18</strong> at ~10:47 AM local time, 1.27% cloud cover) measures radiometric skin surface temperature of roofs, asphalt, soil, and canopy — it is <strong>not identical</strong> to 2m meteorological shelter air temperature.
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card accent-terracotta">
+              <div class="kpi-label">City Mean LST</div>
+              <div class="kpi-value" id="m1MeanLst">46.34°C</div>
+              <div class="kpi-note" id="m1RangeLst">Range: 35.7°C – 61.1°C (SD: 3.02°C)</div>
+            </div>
+            <div class="kpi-card accent-terracotta">
+              <div class="kpi-label">Heat Hotspot Area</div>
+              <div class="kpi-value" id="m1HotArea">49.8 km²</div>
+              <div class="kpi-note" id="m1HotThresh">Threshold: LST ≥ 49.36°C (Mean + 1 SD)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cooling Pocket Area</div>
+              <div class="kpi-value" id="m1CoolArea">45.4 km²</div>
+              <div class="kpi-note" id="m1CoolThresh">Threshold: LST ≤ 43.33°C &amp; NDVI ≥ 0.18</div>
+            </div>
+            <div class="kpi-card accent-charcoal">
+              <div class="kpi-label">Vegetation Cooling (r)</div>
+              <div class="kpi-value" id="m1CorrR">−0.646</div>
+              <div class="kpi-note" id="m1CorrNdbi">r(NDBI, LST) = +0.632 (strong UHI link)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Module 01 Interactive Map — Heat Stress Hotspots &amp; Cooling Pockets</h3>
+                <div class="card-sub">Lead: <strong>Emaan Abid (24-ARID-2205)</strong> • Script: <code>02_heat_stress_module.py</code> • Toggle LST, NDVI, NDBI raster overlays, clickable 750m grid, hotspot &amp; cooling markers.</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('heat')">Reset Extent</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-heat', 'heat')">⛶ Fullscreen</button>
+              </div>
+            </div>
+            <div class="map-wrapper" id="wrap-heat">
+              <div class="map-toolbar">
+                <div class="map-toolbar-group">
+                  <strong>Landsat Overlay Opacity:</strong>
+                  <input type="range" min="0.15" max="0.95" step="0.05" value="0.72" class="opacity-slider" oninput="setOverlayOpacity('heat', this.value)" />
+                </div>
+                <div class="map-toolbar-group">
+                  <a class="btn btn-outline" href="data/heat_hotspot_markers.geojson" download>⬇ Hotspots GeoJSON</a>
+                  <a class="btn btn-outline" href="data/cooling_pocket_markers.geojson" download>⬇ Cooling Pockets GeoJSON</a>
+                </div>
+              </div>
+              <div id="map-heat" class="leaflet-map-box"></div>
+              <div class="coord-bar">
+                <span id="coord-heat">Cursor: 34.0000°N, 71.5300°E</span>
+                <span>Source: USGS Landsat 8 C2 L2 (LC08_L2SP_151036_20250618_02_T1, 30m)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Vegetation vs. Surface Temperature Profile (NDVI–LST)</h3></div>
+              <div class="chart-container"><canvas id="chartHeatProfile"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Thermal Zone Area Distribution (km²)</h3></div>
+              <div class="chart-container"><canvas id="chartHeatZones"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Methodology, Findings &amp; Coded Python GIS Maps (Module 01)</h3></div>
+            <p style="font-size:0.83rem; margin-bottom:12px;">
+              <strong>Methodology &amp; Interpretation:</strong> Using USGS Collection 2 Level-2 radiometric scale factors on Band 10 (ST_B10), Band 4 (Red), Band 5 (NIR), and Band 6 (SWIR1),
+              30m LST, NDVI, and NDBI rasters were computed in UTM Zone 42N. Pixel-level correlation confirmed a strong negative relationship between vegetation density and surface temperature
+              (<strong>r = −0.646</strong>) and a strong positive built-up heat link (<strong>r = +0.632</strong>). Peak surface heat hotspots occur over Bacha Khan Airport tarmac, bare western expansion zones in Regi Model Town/Hayatabad margins, and dense southern industrial corridors, while irrigated peri-urban canal belts along Warsak/Charsadda Road and mature urban parks act as effective cooling pockets (4–9°C cooler than hotspot peaks).
+            </p>
+            <div class="static-gallery">
+              <div class="static-map-card"><img src="assets/maps/01_Peshawar_LST_Map.png" onclick="openLightbox(this.src,'Module 01: Land Surface Temperature Map')" /><div class="cap"><strong>1. Land Surface Temperature (LST)</strong>Landsat 8 ST_B10 (2025-06-18)</div></div>
+              <div class="static-map-card"><img src="assets/maps/02_Peshawar_NDVI_Map.png" onclick="openLightbox(this.src,'Module 01: Vegetation NDVI Map')" /><div class="cap"><strong>2. Vegetation Density (NDVI)</strong>Active green cover vs. impervious urban core</div></div>
+              <div class="static-map-card"><img src="assets/maps/03_Peshawar_NDBI_Builtup_Map.png" onclick="openLightbox(this.src,'Module 01: Built-up Intensity NDBI Map')" /><div class="cap"><strong>3. Built-up Intensity (NDBI)</strong>Urban impervious surface concentration</div></div>
+              <div class="static-map-card"><img src="assets/maps/04_Peshawar_Heat_Hotspots_Map.png" onclick="openLightbox(this.src,'Module 01: Urban Heat Hotspots Map')" /><div class="cap"><strong>4. Heat-Stress Hotspots</strong>Z-score threshold ≥ Mean + 1 SD</div></div>
+              <div class="static-map-card"><img src="assets/maps/05_Peshawar_Cooling_Pockets_Map.png" onclick="openLightbox(this.src,'Module 01: Potential Cooling Pockets Map')" /><div class="cap"><strong>5. Potential Cooling Pockets</strong>LST ≤ Mean − 1 SD &amp; vegetated cover</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: MODULE 02 — STREET VENDOR OPPORTUNITY MAP
+             ================================================================ -->
+        <section class="tab-panel" id="tab-vendor">
+          <div class="notice-box warn">
+            <strong>Transparency Notice:</strong> Proposed locations and suitability zones represent <strong>model-derived potential vending opportunities</strong> computed from OpenStreetMap road accessibility, market/facility proximity, and built-up urban density proxies — they are <strong>NOT</strong> fabricated field survey records of existing street vendors.
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card accent-terracotta">
+              <div class="kpi-label">High Potential Area</div>
+              <div class="kpi-value" id="m2HighArea">84.64 km²</div>
+              <div class="kpi-note" id="m2HighPct">22.7% of study extent (Score ≥ 62.7)</div>
+            </div>
+            <div class="kpi-card accent-ochre">
+              <div class="kpi-label">Moderate Potential Area</div>
+              <div class="kpi-value" id="m2ModArea">101.65 km²</div>
+              <div class="kpi-note">Secondary arterial &amp; neighborhood corridors</div>
+            </div>
+            <div class="kpi-card accent-charcoal">
+              <div class="kpi-label">OSM Markets &amp; Facilities</div>
+              <div class="kpi-value" id="m2PoiCount">389 POIs</div>
+              <div class="kpi-note">Real OpenStreetMap commercial &amp; transit hubs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Candidate Zones</div>
+              <div class="kpi-value" id="m2SitesCount">18 Zones</div>
+              <div class="kpi-note">Spatially separated (&gt;950m) priority nodes</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Module 02 Interactive Map — Potential Street Vendor Opportunity Zones</h3>
+                <div class="card-sub">Lead: <strong>Aqsa Farooq (24-ARID-2202)</strong> • Script: <code>03_street_vendor_module.py</code> • Click any grid cell, market marker, or proposed opportunity node.</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('vendor')">Reset Extent</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-vendor', 'vendor')">⛶ Fullscreen</button>
+              </div>
+            </div>
+            <div class="map-wrapper" id="wrap-vendor">
+              <div class="map-toolbar">
+                <div class="map-toolbar-group">
+                  <strong>Zone Fill Opacity:</strong>
+                  <input type="range" min="0.15" max="0.90" step="0.05" value="0.58" class="opacity-slider" oninput="setOverlayOpacity('vendor', this.value)" />
+                </div>
+                <div class="map-toolbar-group">
+                  <a class="btn btn-outline" href="data/vendor_opportunity_zones.geojson" download>⬇ Zones GeoJSON</a>
+                  <a class="btn btn-outline" href="data/vendor_opportunity_sites.geojson" download>⬇ Candidate Sites GeoJSON</a>
+                </div>
+              </div>
+              <div id="map-vendor" class="leaflet-map-box"></div>
+              <div class="coord-bar">
+                <span id="coord-vendor">Cursor: 34.0000°N, 71.5300°E</span>
+                <span>MCDA Weights: Road Access (35%) • Market Proximity (30%) • Transit/Facilities (20%) • Built-up Density (15%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Suitability Class Distribution (km²)</h3></div>
+              <div class="chart-container"><canvas id="chartVendorDist"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Top Candidate Potential Zones — Accessibility Scores</h3></div>
+              <div class="chart-container"><canvas id="chartVendorTop"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Methodology, Findings &amp; Coded Python GIS Maps (Module 02)</h3></div>
+            <p style="font-size:0.83rem; margin-bottom:12px;">
+              <strong>Methodology &amp; Interpretation:</strong> A 400m UTM analytical grid was scored against four real OpenStreetMap and satellite indicators:
+              exponential distance decay to major roads and local road density (35%), proximity to markets/bazaars (30%), proximity to bus stations, universities, and hospitals (20%),
+              and ESA WorldCover built-up settlement density (15%), while masking restricted airport runways and water channels. High-opportunity corridors align closely with the
+              University Road–BRT spine, Saddar–Walled City commercial nexus, Board Bazaar, Karkhano Market, and Hayatabad Phase 1–3 commercial nodes.
+            </p>
+            <div class="static-gallery">
+              <div class="static-map-card"><img src="assets/maps/01_Peshawar_Road_Network_Map.png" onclick="openLightbox(this.src,'Module 02: Road Network Hierarchy Map')" /><div class="cap"><strong>1. Road Network Hierarchy</strong>738.9 km OSM arterial/secondary network</div></div>
+              <div class="static-map-card"><img src="assets/maps/02_Peshawar_Commercial_Areas_Map.png" onclick="openLightbox(this.src,'Module 02: Commercial Hubs & Facilities Map')" /><div class="cap"><strong>2. Commercial &amp; Market Hubs</strong>Real OSM markets, malls &amp; transit hubs</div></div>
+              <div class="static-map-card"><img src="assets/maps/03_Peshawar_Accessibility_Index_Map.png" onclick="openLightbox(this.src,'Module 02: Spatial Accessibility Index Map')" /><div class="cap"><strong>3. Accessibility Index</strong>Continuous 0–100 urban access surface</div></div>
+              <div class="static-map-card"><img src="assets/maps/04_Peshawar_Vendor_Opportunity_Map.png" onclick="openLightbox(this.src,'Module 02: Street Vendor Opportunity Suitability Map')" /><div class="cap"><strong>4. Potential Opportunity Zones</strong>High / Moderate / Low suitability + 18 nodes</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: MODULE 03 — HERITAGE DAMAGE RISK MONITOR
+             ================================================================ -->
+        <section class="tab-panel" id="tab-heritage">
+          <div class="notice-box warn">
+            <strong>Scientific Scope Notice:</strong> Satellite imagery and GIS proximity buffers quantify <strong>spatial vulnerability and external urban/environmental exposure</strong> (built-up pressure, traffic proximity, thermal stress, vegetation deficit, and 2016–2025 NDBI expansion). Satellite remote sensing alone does <strong>not</strong> confirm internal physical structural damage without verified field engineering records.
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card accent-terracotta">
+              <div class="kpi-label">High Exposure Sites</div>
+              <div class="kpi-value" id="m3HighCnt">5 Sites</div>
+              <div class="kpi-note">Relative Exposure Score ≥ 70.0 / 100</div>
+            </div>
+            <div class="kpi-card accent-ochre">
+              <div class="kpi-label">Moderate Exposure</div>
+              <div class="kpi-value" id="m3ModCnt">8 Sites</div>
+              <div class="kpi-note">Score 65.5 – 69.9 (dense historic fabric)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Low Relative Exposure</div>
+              <div class="kpi-value" id="m3LowCnt">2 Sites</div>
+              <div class="kpi-note">Islamia College (52.6) &amp; Gor Khatri (64.9)</div>
+            </div>
+            <div class="kpi-card accent-charcoal">
+              <div class="kpi-label">Mean 300m Built-up</div>
+              <div class="kpi-value" id="m3MeanBuilt">85.1%</div>
+              <div class="kpi-note" id="m3MeanLst">Mean 300m LST: 47.2°C • 9-yr NDBI tracked</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Module 03 Interactive Map — Heritage Spatial Exposure &amp; Multi-Ring Buffers</h3>
+                <div class="card-sub">Lead: <strong>Umm-e-Amara (24-ARID-2245)</strong> • Script: <code>04_heritage_risk_module.py</code> • Toggle 100m, 300m, 500m UTM buffers &amp; Landsat NDBI urban backdrop.</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('heritage')">Zoom Heritage Corridor</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-heritage', 'heritage')">⛶ Fullscreen</button>
+              </div>
+            </div>
+            <div class="map-wrapper" id="wrap-heritage">
+              <div class="map-toolbar">
+                <div class="map-toolbar-group">
+                  <strong>NDBI Backdrop Opacity:</strong>
+                  <input type="range" min="0.10" max="0.90" step="0.05" value="0.45" class="opacity-slider" oninput="setOverlayOpacity('heritage', this.value)" />
+                </div>
+                <div class="map-toolbar-group">
+                  <a class="btn btn-outline" href="data/heritage_sites.geojson" download>⬇ Heritage Sites GeoJSON</a>
+                  <a class="btn btn-outline" href="data/heritage_buffers.geojson" download>⬇ Multi-Ring Buffers GeoJSON</a>
+                </div>
+              </div>
+              <div id="map-heritage" class="leaflet-map-box"></div>
+              <div class="coord-bar">
+                <span id="coord-heritage">Cursor: 34.0085°N, 71.5680°E</span>
+                <span>MCDA: Built-up (30%) • Road Proximity (25%) • LST Heat (20%) • Veg Deficit (15%) • 2016–2025 ΔNDBI (10%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Site-by-Site Spatial Vulnerability Ranking</h3></div>
+              <div class="chart-container tall"><canvas id="chartHeritageRank"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Interactive Heritage Site Inspector</h3>
+                <span class="card-sub">Click any row to fly to that monument on the map</span>
+              </div>
+              <div class="data-table-wrap" style="max-height:310px; overflow-y:auto;">
+                <table class="styled-table" id="heritageTable">
+                  <thead>
+                    <tr>
+                      <th>Site</th>
+                      <th>Built-up</th>
+                      <th>Road (m)</th>
+                      <th>LST (°C)</th>
+                      <th>Score</th>
+                      <th>Class</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Methodology, Findings &amp; Coded Python GIS Maps (Module 03)</h3></div>
+            <p style="font-size:0.83rem; margin-bottom:12px;">
+              <strong>Methodology &amp; Interpretation:</strong> Fifteen documented monuments across Peshawar's Walled City, Saddar Cantonment, and University Road were buffered at 100m, 300m, and 500m in UTM Zone 42N.
+              Zonal extraction from ESA WorldCover 2021, OSM roads, Landsat 8 LST/NDVI (2025), and 9-year Landsat NDBI change (2016–2025) revealed that inner Walled City and arterial-edge landmarks
+              (Bala Hissar Fort, All Saints' Church, Kabuli Gate, Sethi House, Qissa Khwani) face the highest combined urban encroachment (&gt;85% built-up) and traffic proximity (&lt;75m from primary roads),
+              whereas Islamia College University (NDVI 0.326, landscaped green campus) exhibits significantly lower spatial exposure (52.6).
+            </p>
+            <div class="static-gallery">
+              <div class="static-map-card"><img src="assets/maps/01_Peshawar_Heritage_Distribution_Map.png" onclick="openLightbox(this.src,'Module 03: Heritage Site Distribution Map')" /><div class="cap"><strong>1. Site Distribution</strong>15 documented monuments across Peshawar</div></div>
+              <div class="static-map-card"><img src="assets/maps/02_Peshawar_Heritage_Buffer_Zones_Map.png" onclick="openLightbox(this.src,'Module 03: Heritage Multi-Ring Buffers Map')" /><div class="cap"><strong>2. Multi-Ring Buffers</strong>100m, 300m &amp; 500m UTM protection zones</div></div>
+              <div class="static-map-card"><img src="assets/maps/03_Peshawar_Heritage_Urban_Exposure_Map.png" onclick="openLightbox(this.src,'Module 03: Heritage Urban Exposure Map')" /><div class="cap"><strong>3. Urban Exposure Map</strong>Landsat NDBI &amp; OSM arterial pressure</div></div>
+              <div class="static-map-card"><img src="assets/maps/04_Peshawar_Heritage_Vulnerability_Map.png" onclick="openLightbox(this.src,'Module 03: Heritage Vulnerability Classification Map')" /><div class="cap"><strong>4. Spatial Vulnerability Index</strong>Classification &amp; ranked exposure chart</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 6: MODULE 04 — URBAN FARMING SUITABILITY MAP
+             ================================================================ -->
+        <section class="tab-panel" id="tab-farming">
+          <div class="notice-box warn">
+            <strong>Land Availability Disclaimer:</strong> Suitability zones reflect <strong>biophysical and spatial potential</strong> (land cover, terrain slope, canal/waterway access, NDVI, and road connectivity) with built-up areas masked out. They do <strong>not</strong> assert legal land tenure, municipal zoning availability, or laboratory soil fertility without field verification.
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">High Suitability Area</div>
+              <div class="kpi-value" id="m4HighArea">156.38 km²</div>
+              <div class="kpi-note" id="m4HighPct">42.0% of extent (peri-urban green belts)</div>
+            </div>
+            <div class="kpi-card accent-ochre">
+              <div class="kpi-label">Moderate Suitability</div>
+              <div class="kpi-value" id="m4ModArea">48.53 km²</div>
+              <div class="kpi-note">Transitional open &amp; grassland parcels</div>
+            </div>
+            <div class="kpi-card accent-charcoal">
+              <div class="kpi-label">Built-up Constrained</div>
+              <div class="kpi-value" id="m4BuiltArea">166.15 km²</div>
+              <div class="kpi-note">Masked impervious urban &amp; water zones</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Gentle Terrain (≤ 5°)</div>
+              <div class="kpi-value" id="m4FlatPct">95.8%</div>
+              <div class="kpi-note" id="m4MeanSlope">Mean Slope: 1.66° (Copernicus DEM 30m)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Module 04 Interactive Map — Urban &amp; Peri-Urban Farming Suitability</h3>
+                <div class="card-sub">Lead: <strong>Iqra Sajid (24-ARID-2213)</strong> • Script: <code>05_urban_farming_module.py</code> • Toggle 30m Suitability, ESA WorldCover LULC, Slope, NDVI, waterways &amp; candidate pockets.</div>
+              </div>
+              <div class="map-toolbar-group">
+                <button class="btn btn-outline" onclick="resetMapView('farming')">Reset Extent</button>
+                <button class="btn btn-dark" onclick="toggleFullscreen('wrap-farming', 'farming')">⛶ Fullscreen</button>
+              </div>
+            </div>
+            <div class="map-wrapper" id="wrap-farming">
+              <div class="map-toolbar">
+                <div class="map-toolbar-group">
+                  <strong>Raster Layer Opacity:</strong>
+                  <input type="range" min="0.15" max="0.95" step="0.05" value="0.72" class="opacity-slider" oninput="setOverlayOpacity('farming', this.value)" />
+                </div>
+                <div class="map-toolbar-group">
+                  <a class="btn btn-outline" href="data/farming_suitability_zones.geojson" download>⬇ Suitability Zones GeoJSON</a>
+                  <a class="btn btn-outline" href="data/farming_potential_sites.geojson" download>⬇ Candidate Pockets GeoJSON</a>
+                </div>
+              </div>
+              <div id="map-farming" class="leaflet-map-box"></div>
+              <div class="coord-bar">
+                <span id="coord-farming">Cursor: 34.0000°N, 71.5300°E</span>
+                <span>MCDA: LULC (30%) • Slope (25%) • Water Access (20%) • NDVI (15%) • Roads (10%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Farming Suitability Classification (km²)</h3></div>
+              <div class="chart-container"><canvas id="chartFarmSuit"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>ESA WorldCover 2021 Land Cover Composition</h3></div>
+              <div class="chart-container"><canvas id="chartFarmLulc"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Methodology, Findings &amp; Coded Python GIS Maps (Module 04)</h3></div>
+            <p style="font-size:0.83rem; margin-bottom:12px;">
+              <strong>Methodology &amp; Interpretation:</strong> Using 30m raster MCDA in UTM Zone 42N, built-up footprints (ESA WorldCover class 50), permanent water (class 80), and steep slopes (&gt;15°) were applied as hard constraints.
+              Remaining land was weighted by LULC (30%), Copernicus DEM slope (25%), Euclidean distance to OSM canals/rivers (20%), Landsat NDVI vitality (15%), and road transport access (10%).
+              Because Peshawar sits in an alluvial basin (over 95% terrain slope ≤ 5°) criss-crossed by the Warsak Canal and Kabul/Bara distributaries, rich high-suitability peri-urban agricultural pockets surround the northern Warsak–Charsadda belt, eastern Chamkani–GT Road fringe, and southern Kohat/Bara Road corridors.
+            </p>
+            <div class="static-gallery">
+              <div class="static-map-card"><img src="assets/maps/01_Peshawar_Farming_NDVI_Map.png" onclick="openLightbox(this.src,'Module 04: Vegetation NDVI Map')" /><div class="cap"><strong>1. Vegetation &amp; Vitality (NDVI)</strong>Landsat 8 30m active green cover</div></div>
+              <div class="static-map-card"><img src="assets/maps/02_Peshawar_LULC_Map.png" onclick="openLightbox(this.src,'Module 04: ESA WorldCover LULC Map')" /><div class="cap"><strong>2. Land Use / Land Cover</strong>ESA WorldCover 2021 (7 classes)</div></div>
+              <div class="static-map-card"><img src="assets/maps/03_Peshawar_Slope_Terrain_Map.png" onclick="openLightbox(this.src,'Module 04: Copernicus DEM Slope Map')" /><div class="cap"><strong>3. Terrain Slope (Degrees)</strong>Derived from Copernicus DEM GLO-30</div></div>
+              <div class="static-map-card"><img src="assets/maps/04_Peshawar_Urban_Farming_Suitability_Map.png" onclick="openLightbox(this.src,'Module 04: Urban Farming Suitability Map')" /><div class="cap"><strong>4. Urban Farming Suitability</strong>30m MCDA + 15 priority pockets</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 7: DATA & METHODOLOGY
+             ================================================================ -->
+        <section class="tab-panel" id="tab-methodology">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Authoritative Spatial Datasets &amp; Acquisition Metadata</h3>
+                <div class="card-sub">Every analytical map and statistic in this dashboard is computed from real open remote sensing and vector GIS datasets.</div>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Dataset</th>
+                    <th>Authoritative Source</th>
+                    <th>Acquisition Date / Scene</th>
+                    <th>Resolution</th>
+                    <th>CRS</th>
+                    <th>Modules</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Landsat 8 C2 L2 (Current)</strong></td>
+                    <td>USGS / Microsoft Planetary Computer STAC</td>
+                    <td>2025-06-18 (<code>LC08_L2SP_151036_20250618_02_T1</code>, 1.27% cloud)</td>
+                    <td>30m (Optical &amp; ST_B10 Thermal)</td>
+                    <td>EPSG:32642</td>
+                    <td>M01, M03, M04</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Landsat 8 C2 L2 (Historical)</strong></td>
+                    <td>USGS / Microsoft Planetary Computer STAC</td>
+                    <td>2016-06-09 (<code>LC08_L2SP_151036_20160609_02_T1</code>)</td>
+                    <td>30m (Red, NIR, SWIR1)</td>
+                    <td>EPSG:32642</td>
+                    <td>M03 (9-yr ΔNDBI)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Copernicus DEM GLO-30</strong></td>
+                    <td>ESA / AWS Open Data S3 (N33/N34 E071)</td>
+                    <td>2021 Release (Global DSM)</td>
+                    <td>30m</td>
+                    <td>EPSG:32642</td>
+                    <td>Study Area, M04</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ESA WorldCover v200</strong></td>
+                    <td>ESA Sentinel-1/2 / AWS Open Data (N33E069)</td>
+                    <td>2021 Annual Composite</td>
+                    <td>10m native → 30m mode</td>
+                    <td>EPSG:32642</td>
+                    <td>M02, M03, M04</td>
+                  </tr>
+                  <tr>
+                    <td><strong>OpenStreetMap Vectors</strong></td>
+                    <td>OpenStreetMap Contributors (Overpass API)</td>
+                    <td>Live Extract (1,899 roads, 389 POIs, 113 waterways, 128 parks)</td>
+                    <td>Vector</td>
+                    <td>EPSG:4326 → 32642</td>
+                    <td>All Modules</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Admin Boundaries</strong></td>
+                    <td>geoBoundaries Open Database (PAK ADM0/1/2)</td>
+                    <td>Current Release</td>
+                    <td>Vector</td>
+                    <td>EPSG:4326</td>
+                    <td>Study Area</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Heritage Site Inventory</strong></td>
+                    <td>KP Archaeology Directorate / OSM Cross-Check</td>
+                    <td>15 verified Peshawar heritage landmarks</td>
+                    <td>Point Vector</td>
+                    <td>EPSG:4326 → 32642</td>
+                    <td>M03</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Coded Map Generation Pipeline (Script → GeoJSON / Overlay → Dashboard Traceability)</h3>
+                <div class="card-sub">Full reproducibility linking each Python script in <code>03_CODED_MAPS/Python_Scripts/</code> to its rendered Leaflet layers.</div>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Python Script</th>
+                    <th>GIS &amp; Remote Sensing Operations</th>
+                    <th>Exported WebGIS Layers</th>
+                    <th>Static PNG Maps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>00_acquire_real_data.py</code></td>
+                    <td>STAC search, COG download/reprojection to EPSG:32642, Overpass API extraction, geoBoundaries clipping</td>
+                    <td><code>Study_Area_Peshawar.geojson</code> + raw GeoTIFFs &amp; OSM vectors</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><code>01_study_area_map.py</code></td>
+                    <td>Metric area/perimeter calculation, DEM backdrop shading, road &amp; landmark cartography with Pak/KP insets</td>
+                    <td><code>peshawar_roads.geojson</code>, <code>peshawar_waterways.geojson</code>, <code>peshawar_landmarks.geojson</code></td>
+                    <td><code>Study_Area_Map.png</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>02_heat_stress_module.py</code></td>
+                    <td>USGS ST_B10 LST (°C), NDVI, NDBI, Z-score hotspot/cooling clustering, Pearson r &amp; 750m zonal grid</td>
+                    <td><code>lst/ndvi/ndbi_overlay.png</code>, <code>heat_hotspot_*</code>, <code>cooling_pocket_*</code>, <code>heat_grid_750m.geojson</code></td>
+                    <td>6 PNG figures (LST, NDVI, NDBI, Hotspots, Cooling, Chart)</td>
+                  </tr>
+                  <tr>
+                    <td><code>03_street_vendor_module.py</code></td>
+                    <td>KD-tree distance decay to OSM roads/markets/facilities, road density, built-up weighting on 400m UTM grid</td>
+                    <td><code>vendor_opportunity_zones.geojson</code>, <code>vendor_opportunity_sites.geojson</code>, <code>vendor_markets_commercial.geojson</code></td>
+                    <td>4 PNG maps (Roads, Markets, Accessibility, Opportunity)</td>
+                  </tr>
+                  <tr>
+                    <td><code>04_heritage_risk_module.py</code></td>
+                    <td>100m/300m/500m UTM buffers, zonal WorldCover built-up %, OSM road proximity, 2025 LST/NDVI &amp; 2016–2025 ΔNDBI</td>
+                    <td><code>heritage_sites.geojson</code>, <code>heritage_buffers.geojson</code></td>
+                    <td>4 PNG maps (Distribution, Buffers, Exposure, Vulnerability)</td>
+                  </tr>
+                  <tr>
+                    <td><code>05_urban_farming_module.py</code></td>
+                    <td>Copernicus DEM Horn slope, Euclidean distance to canals/roads, hard built-up masking, 30m weighted MCDA</td>
+                    <td><code>farming_suitability/lulc/slope_overlay.png</code>, <code>farming_suitability_zones.geojson</code>, <code>farming_potential_sites.geojson</code></td>
+                    <td>4 PNG maps (NDVI, LULC, Slope, Farming Suitability)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Python, GIS &amp; WebGIS Technology Stack</h3></div>
+              <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted);">
+                <li><strong>Geospatial Python:</strong> GeoPandas, Rasterio, Shapely, PyProj, SciPy (`cKDTree`, `ndimage`, `stats`), NumPy, Pandas, Matplotlib.</li>
+                <li><strong>WebGIS Frontend:</strong> HTML5, CSS3 (Earthy Sage + Charcoal + Warm Ivory), Vanilla ES6 JavaScript, Leaflet.js 1.9.4, Chart.js 4.4.</li>
+                <li><strong>Live Basemap Services:</strong> OpenStreetMap Standard Tiles, Esri World Imagery, CartoDB Positron, CartoDB Dark Matter.</li>
+                <li><strong>Coordinate Strategy:</strong> All distance, area, slope, and buffer computations executed in projected <strong>UTM Zone 42N (EPSG:32642)</strong>, then transformed to <strong>WGS 84 (EPSG:4326)</strong> for WebGIS rendering.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Transparent Data &amp; Methodological Limitations</h3></div>
+              <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted);">
+                <li><strong>Single-Date Thermal Snapshot:</strong> Landsat LST captures daytime skin temperature at ~10:47 AM on 2025-06-18; nighttime UHI and sheltered air temperature may differ.</li>
+                <li><strong>OSM Completeness:</strong> OpenStreetMap road and POI density is strongest in central Peshawar and Hayatabad; peripheral neighborhoods may be partially under-mapped.</li>
+                <li><strong>No Field Vendor / Structural Audits:</strong> Street vendor zones are model-derived accessibility proxies, and heritage risk reflects spatial exposure rather than structural masonry testing.</li>
+                <li><strong>Land Tenure &amp; Soil Lab Data:</strong> Urban farming suitability does not verify legal parcel ownership, irrigation schedules, or heavy-metal soil quality.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 8: RESEARCH FINDINGS
+             ================================================================ -->
+        <section class="tab-panel" id="tab-findings">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Cross-Module Analytical Findings &amp; Urban Planning Synergies</h3>
+                <div class="card-sub">Synthesizing climate resilience, informal livelihood opportunity, cultural preservation, and food security for Peshawar.</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="chart-container tall"><canvas id="chartFindingsCompare"></canvas></div>
+              <div class="chart-container tall"><canvas id="chartFindingsHeatHeritage"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Key Spatial Insights Across All Four Modules</h3></div>
+              <ul style="padding-left:18px; font-size:0.83rem; color:var(--text-muted);">
+                <li style="margin-bottom:8px;"><strong>Cooling–Farming Co-Benefit:</strong> Peri-urban croplands and Warsak/Charsadda canal belts identified as <em>High Farming Suitability</em> (156.4 km²) directly overlap with Peshawar's strongest <em>Cooling Pockets</em> (LST ≤ 43.3°C), proving that protecting peri-urban farmland simultaneously mitigates urban heat stress.</li>
+                <li style="margin-bottom:8px;"><strong>Walled City Dual Pressure:</strong> Historic monuments inside Peshawar's Walled City (Sethi House, Qissa Khwani, Kabuli Gate, All Saints' Church) sit inside both <em>High Heritage Exposure</em> (&gt;85% built-up, &lt;75m road proximity, 47.1–47.4°C LST) and <em>High Street Vending Potential</em> zones — demanding regulated, pedestrian-friendly heritage vending buffers.</li>
+                <li style="margin-bottom:8px;"><strong>Vegetation Mitigation Leverage:</strong> Across 372.81 km², each +0.10 increase in Landsat NDVI corresponds to roughly <strong>−1.7°C to −2.1°C lower surface temperature</strong> (r = −0.646), underscoring high impact from urban tree planting along Ring Road, Hayatabad western fringes, and Saddar boulevards.</li>
+                <li><strong>Transit-Oriented Vending Nodes:</strong> High vending potential (84.6 km²) clusters along the University Road–BRT spine, Board Bazaar, Karkhano Market, and Saddar, offering clear spatial candidates for formal municipal vending kiosks with shade trees.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Actionable Sustainable Planning Recommendations</h3></div>
+              <ul style="padding-left:18px; font-size:0.83rem; color:var(--text-muted);">
+                <li style="margin-bottom:8px;"><strong>1. Urban Cooling Corridors:</strong> Prioritize urban forestry, reflective cool roofs, and shaded pedestrian arcades in the 49.8 km² hotspot belt (Hayatabad margins, Regi expansion plots, Ring Road South).</li>
+                <li style="margin-bottom:8px;"><strong>2. Designated Vendor Plazas:</strong> Pilot shaded, off-carriageway street vending zones near University Road, Board Bazaar, and Hayatabad commercial nodes while keeping 100m heritage monument cores encroachment-free.</li>
+                <li style="margin-bottom:8px;"><strong>3. Heritage Micro-Greening:</strong> Establish enforced 100m–300m vibration/traffic calming buffers and courtyard shade interventions around the 5 High Exposure monuments.</li>
+                <li><strong>4. Peri-Urban Agricultural Greenbelt:</strong> Protect irrigated flat alluvial parcels along Warsak Road, Charsadda Road, and Chamkani from unplanned sprawl to sustain local urban food supply and regional cooling.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 9: TEAM & WORK DISTRIBUTION
+             ================================================================ -->
+        <section class="tab-panel" id="tab-team">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Project Team — BS Geo-Informatics &amp; Remote Sensing (5th Semester)</h3>
+                <div class="card-sub">PMAS-Arid Agriculture University Rawalpindi • Equal Technical &amp; Collaborative Participation Across All Six Members</div>
+              </div>
+              <img src="assets/arid_logo.png" alt="ARID Logo" style="height:44px; object-fit:contain;" />
+            </div>
+
+            <div class="team-grid">
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2205</span>
+                <h3>Emaan Abid</h3>
+                <div class="member-role">Module 01 Lead — Heat Stress &amp; Cooling Pockets</div>
+                <ul>
+                  <li>Landsat 8 C2 L2 LST, NDVI &amp; NDBI processing</li>
+                  <li>Z-score heat hotspot &amp; cooling pocket mapping</li>
+                  <li>NDVI–LST correlation statistics &amp; interpretation</li>
+                  <li>Shared data verification &amp; dashboard testing</li>
+                </ul>
+              </div>
+
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2202</span>
+                <h3>Aqsa Farooq</h3>
+                <div class="member-role">Module 02 Lead — Street Vendor Opportunities</div>
+                <ul>
+                  <li>OSM road network &amp; hierarchy extraction</li>
+                  <li>Market, commercial &amp; transit proximity modeling</li>
+                  <li>400m UTM accessibility &amp; opportunity-zone MCDA</li>
+                  <li>Shared spatial prep &amp; WebGIS integration QA</li>
+                </ul>
+              </div>
+
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2245</span>
+                <h3>Umm-e-Amara</h3>
+                <div class="member-role">Module 03 Lead — Heritage Damage Risk Monitor</div>
+                <ul>
+                  <li>Verification of 15 Peshawar heritage sites</li>
+                  <li>100m, 300m &amp; 500m UTM multi-ring buffers</li>
+                  <li>Built-up, road, LST &amp; 2016–2025 ΔNDBI exposure</li>
+                  <li>Shared layer validation &amp; presentation prep</li>
+                </ul>
+              </div>
+
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2213</span>
+                <h3>Iqra Sajid</h3>
+                <div class="member-role">Module 04 Lead — Urban Farming Suitability</div>
+                <ul>
+                  <li>Copernicus DEM 30m slope &amp; terrain analysis</li>
+                  <li>ESA WorldCover 2021 LULC &amp; NDVI integration</li>
+                  <li>Waterway &amp; road distance suitability MCDA</li>
+                  <li>Shared raster validation &amp; map styling review</li>
+                </ul>
+              </div>
+
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2215</span>
+                <h3>Khadija Parveen</h3>
+                <div class="member-role">Central WebGIS Dashboard Architect</div>
+                <ul>
+                  <li>HTML5, CSS3 &amp; JavaScript dashboard architecture</li>
+                  <li>Leaflet.js &amp; 4 live basemap integrations (OSM/Esri/Carto)</li>
+                  <li>Interactive GeoJSON, overlay, search &amp; popup logic</li>
+                  <li>Cross-browser UI &amp; local functionality testing</li>
+                </ul>
+              </div>
+
+              <div class="team-card">
+                <span class="member-reg">24-ARID-2212</span>
+                <h3>Huma Sajid</h3>
+                <div class="member-role">Documentation, Findings &amp; Deliverables Lead</div>
+                <ul>
+                  <li>Data-source inventory &amp; methodology documentation</li>
+                  <li>Cross-module findings &amp; Chart.js visualizations</li>
+                  <li>5-page academic report (DOCX/PDF) &amp; 12-slide PPTX</li>
+                  <li>Download Center packaging &amp; final QA review</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Equal Participation &amp; Collaborative Contribution Matrix</h3></div>
+            <div class="data-table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Team Member</th>
+                    <th>Reg. No.</th>
+                    <th>Primary Technical Ownership</th>
+                    <th>Data Verification</th>
+                    <th>Spatial Prep</th>
+                    <th>Dashboard Integration</th>
+                    <th>Testing &amp; Presentation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Emaan Abid</strong></td><td>24-ARID-2205</td><td>Heat Stress &amp; Cooling Pockets (M01)</td><td>✓ Lead (Landsat)</td><td>✓ LST/NDVI/NDBI</td><td>✓ M01 Tab &amp; Overlays</td><td>✓ Verified &amp; Presenter</td></tr>
+                  <tr><td><strong>Aqsa Farooq</strong></td><td>24-ARID-2202</td><td>Street Vendor Opportunities (M02)</td><td>✓ Lead (OSM Roads)</td><td>✓ Accessibility Grid</td><td>✓ M02 Tab &amp; Popups</td><td>✓ Verified &amp; Presenter</td></tr>
+                  <tr><td><strong>Umm-e-Amara</strong></td><td>24-ARID-2245</td><td>Heritage Exposure Monitor (M03)</td><td>✓ Lead (Heritage)</td><td>✓ Buffers &amp; ΔNDBI</td><td>✓ M03 Tab &amp; Table</td><td>✓ Verified &amp; Presenter</td></tr>
+                  <tr><td><strong>Iqra Sajid</strong></td><td>24-ARID-2213</td><td>Urban Farming Suitability (M04)</td><td>✓ Lead (DEM/LULC)</td><td>✓ Slope &amp; MCDA</td><td>✓ M04 Tab &amp; Overlays</td><td>✓ Verified &amp; Presenter</td></tr>
+                  <tr><td><strong>Khadija Parveen</strong></td><td>24-ARID-2215</td><td>Central WebGIS Dashboard &amp; Leaflet</td><td>✓ GeoJSON QA</td><td>✓ CRS/Web Bounds</td><td>✓ Lead Integration</td><td>✓ Lead QA &amp; Presenter</td></tr>
+                  <tr><td><strong>Huma Sajid</strong></td><td>24-ARID-2212</td><td>Methodology, Findings, Report &amp; PPTX</td><td>✓ Metadata Audit</td><td>✓ CSV Synthesis</td><td>✓ Findings &amp; Downloads</td><td>✓ Lead Docs &amp; Presenter</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 10: DOWNLOAD CENTER
+             ================================================================ -->
+        <section class="tab-panel" id="tab-downloads">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Project Deliverables Download Center</h3>
+                <div class="card-sub">All links point directly to actual generated project files — Report PDF/DOCX, 12-Slide PPTX, GIS Data ZIP, GeoJSONs, CSVs, and Documentation.</div>
+              </div>
+            </div>
+
+            <div class="download-grid">
+              <div class="download-card">
+                <div>
+                  <h4>Complete Semester Report (PDF)</h4>
+                  <p>Concise 5-page academic semester project report with Peshawar study map, methodology, actual dashboard screenshots, results, and team table.</p>
+                </div>
+                <a class="btn" href="downloads/Complete_Report.pdf" download>⬇ Download Complete_Report.pdf</a>
+              </div>
+
+              <div class="download-card">
+                <div>
+                  <h4>Editable Semester Report (DOCX)</h4>
+                  <p>Fully editable Microsoft Word version of the exact 5-page report formatted in the Earthy Sage + Charcoal academic style.</p>
+                </div>
+                <a class="btn" href="downloads/Complete_Report.docx" download>⬇ Download Complete_Report.docx</a>
+              </div>
+
+              <div class="download-card">
+                <div>
+                  <h4>Project Presentation (PPTX — 12 Slides)</h4>
+                  <p>Editable 12-slide PowerPoint presentation featuring official ARID logo, actual GIS maps, dashboard screenshots, findings, and team roles.</p>
+                </div>
+                <a class="btn" href="downloads/WebGIS_Project_Presentation.pptx" download>⬇ Download Presentation.pptx</a>
+              </div>
+
+              <div class="download-card">
+                <div>
+                  <h4>Complete GIS Data Bundle (ZIP)</h4>
+                  <p>Packaged archive of all processed Peshawar GeoJSON vectors, analytical CSV tables, GeoTIFF metadata, and coded static PNG maps.</p>
+                </div>
+                <a class="btn btn-dark" href="downloads/Peshawar_GIS_Data_Bundle.zip" download>⬇ Download GIS Data ZIP</a>
+              </div>
+
+              <div class="download-card">
+                <div>
+                  <h4>Methodology &amp; Data Documentation</h4>
+                  <p>Detailed technical markdown documentation covering USGS Landsat C2 L2 equations, MCDA weights, CRS choices, and limitations.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a class="btn btn-outline" href="downloads/Methodology.md" download>⬇ Methodology.md</a>
+                  <a class="btn btn-outline" href="downloads/Data_Sources.md" download>⬇ Data_Sources.md</a>
+                </div>
+              </div>
+
+              <div class="download-card">
+                <div>
+                  <h4>User, Deployment &amp; Team Guides</h4>
+                  <p>Step-by-step instructions for running locally, deploying to Netlify/GitHub Pages, and understanding script-to-map traceability.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a class="btn btn-outline" href="downloads/README.md" download>⬇ README.md</a>
+                  <a class="btn btn-outline" href="downloads/User_Guide.md" download>⬇ User_Guide.md</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Individual GeoJSON Layers (EPSG:4326)</h3></div>
+              <div class="file-list-grid">
+                <a class="file-pill" href="data/Study_Area_Peshawar.geojson" download><span>Study_Area_Peshawar</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/peshawar_roads.geojson" download><span>peshawar_roads</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/peshawar_waterways.geojson" download><span>peshawar_waterways</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/peshawar_landmarks.geojson" download><span>peshawar_landmarks</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/heat_hotspot_markers.geojson" download><span>heat_hotspot_markers</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/cooling_pocket_markers.geojson" download><span>cooling_pocket_markers</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/heat_grid_750m.geojson" download><span>heat_grid_750m</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/vendor_opportunity_zones.geojson" download><span>vendor_opportunity_zones</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/vendor_opportunity_sites.geojson" download><span>vendor_opportunity_sites</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/vendor_markets_commercial.geojson" download><span>vendor_markets_commercial</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/heritage_sites.geojson" download><span>heritage_sites</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/heritage_buffers.geojson" download><span>heritage_buffers</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/farming_suitability_zones.geojson" download><span>farming_suitability_zones</span><span class="ext-tag">GeoJSON</span></a>
+                <a class="file-pill" href="data/farming_potential_sites.geojson" download><span>farming_potential_sites</span><span class="ext-tag">GeoJSON</span></a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Analytical CSV Datasets</h3></div>
+              <div class="file-list-grid">
+                <a class="file-pill" href="downloads/csv/study_area_summary.csv" download><span>study_area_summary</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/heat_stress_zone_stats.csv" download><span>heat_stress_zone_stats</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/heat_hotspots_top.csv" download><span>heat_hotspots_top</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/cooling_pockets_top.csv" download><span>cooling_pockets_top</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/lst_ndvi_correlation.csv" download><span>lst_ndvi_correlation</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/vendor_opportunity_summary.csv" download><span>vendor_opportunity_summary</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/vendor_top_candidate_sites.csv" download><span>vendor_top_candidate_sites</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/heritage_vulnerability_assessment.csv" download><span>heritage_vulnerability_assessment</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/heritage_buffer_metrics.csv" download><span>heritage_buffer_metrics</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/urban_farming_suitability_stats.csv" download><span>urban_farming_suitability_stats</span><span class="ext-tag">CSV</span></a>
+                <a class="file-pill" href="downloads/csv/urban_farming_candidate_sites.csv" download><span>urban_farming_candidate_sites</span><span class="ext-tag">CSV</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- FOOTER WITH ARID LOGO -->
+      <footer class="dashboard-footer">
+        <div class="footer-brand">
+          <img src="assets/arid_logo.png" alt="PMAS-Arid Agriculture University Rawalpindi Logo" class="footer-logo" />
+          <div>
+            <strong>PMAS-Arid Agriculture University Rawalpindi</strong><br />
+            Department of Geo-Informatics &amp; Remote Sensing • RSG-505 WebGIS Development Semester Project
+          </div>
+        </div>
+        <div style="text-align:right;">
+          Study Area: Greater Urban Peshawar, KP, Pakistan (EPSG:4326 / EPSG:32642)<br />
+          Basemaps: © OpenStreetMap contributors, Esri, CARTO • Satellite: USGS Landsat 8, ESA WorldCover, Copernicus DEM
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR STATIC CODED MAPS -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="GIS Map Preview" />
+      <div class="lightbox-bar">
+        <strong id="lightboxCaption">GIS Map Preview</strong>
+        <button class="btn btn-dark" onclick="closeLightbox()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Libraries (Leaflet + Chart.js) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Optional Offline Fallback Bundle (used automatically only if opened directly via file://) -->
+  <script src="data/offline_bundle.js"></script>
+
+  <!-- Main Dashboard Interactive Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
